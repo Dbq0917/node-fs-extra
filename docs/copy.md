@@ -10,6 +10,7 @@ Copy a file or directory. The directory can have contents.
   - `dereference` `<boolean>`: dereference symlinks, default is `false`.
   - `preserveTimestamps` `<boolean>`: When true, will set last modification and access times to the ones of the original source files. When false, timestamp behavior is OS-dependent. Default is `false`.
   - `filter` `<Function>`: Function to filter copied files/directories. Return `true` to copy the item, `false` to ignore it. Can also return a `Promise` that resolves to `true` or `false` (or pass in an `async` function).
+  - `concurrency` `<number>`: Maximum number of directory entries copied concurrently. Defaults to `Math.min(64, CPU count * 4)`. Lower values reduce peak memory and open operation pressure; higher values can improve throughput on fast filesystems.
 - `callback` `<Function>`
   - `err` `<Error>`
 
